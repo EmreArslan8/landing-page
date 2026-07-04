@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEKTOR — Cesur Fikirler, Net Sonuçlar | Bold Tipografi Stili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f0ea; --ink:#111111; --red:#e8380d; --grey:#6b6862; --line:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:100px 0;border-bottom:2px solid var(--line)}
+.big{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+h2.big{font-size:clamp(2.6rem,6vw,4.8rem)}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;margin-bottom:26px}
+.tag.red{background:var(--red)}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--paper);border-bottom:2px solid var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Anton',sans-serif;font-size:1.4rem;text-transform:uppercase}
+.logo span{color:var(--red)}
+.menu{display:flex;gap:2px;align-items:center}
+.menu a{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:10px 16px;transition:.2s}
+.menu a:hover{background:var(--ink);color:var(--paper)}
+.menu a.cta{background:var(--red);color:#fff;margin-left:10px}
+.menu a.cta:hover{background:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:24px;height:3px;background:var(--ink)}
+/* HERO */
+.hero{padding:150px 0 0;border-bottom:2px solid var(--line)}
+.hero h1{font-family:'Anton',sans-serif;font-size:clamp(3.2rem,11vw,9.5rem);text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.hero h1 .o{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero h1 .r{color:var(--red)}
+.hero-sub{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin:44px 0 60px}
+.hero-sub p{color:var(--grey);font-size:1.08rem;max-width:480px}
+.hero-sub .btns{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;padding:16px 32px;border:2px solid var(--ink);cursor:pointer;transition:.2s;font-family:'Archivo',sans-serif}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.hero-img{border-top:2px solid var(--line)}
+.hero-img img{width:100%;height:440px;object-fit:cover;filter:contrast(1.05)}
+/* MARQUEE */
+.marquee{overflow:hidden;background:var(--ink);color:var(--paper);padding:16px 0;border-bottom:2px solid var(--line)}
+.marquee-in{display:flex;gap:48px;white-space:nowrap;animation:mq 22s linear infinite;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.15rem;letter-spacing:.06em}
+.marquee-in span i{color:var(--red);font-style:normal;margin-right:48px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);background:var(--line);gap:2px}
+.stat{background:var(--paper);padding:38px 22px}
+.stat b{display:block;font-family:'Anton',sans-serif;font-size:3.4rem;line-height:1}
+.stat b em{color:var(--red);font-style:normal}
+.stat span{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--grey)}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
+.about-grid p{color:var(--grey);margin-top:18px;font-size:1.02rem}
+.about-grid img{width:100%;height:100%;min-height:360px;object-fit:cover;border:2px solid var(--line)}
+.list{margin-top:30px}
+.list li{list-style:none;display:flex;gap:14px;padding:14px 0;border-top:2px solid var(--line);font-weight:600;text-transform:uppercase;font-size:.88rem;letter-spacing:.06em}
+.list li::before{content:'→';color:var(--red);font-weight:700}
+/* MV */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px}
+.mcard{border:2px solid var(--line);padding:42px;position:relative;background:var(--paper);transition:.25s}
+.mcard:hover{background:var(--ink);color:var(--paper)}
+.mcard:hover p{color:#b5b2aa}
+.mcard .n{font-family:'Anton',sans-serif;font-size:4.5rem;line-height:1;color:var(--red)}
+.mcard h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.8rem;margin:16px 0 12px}
+.mcard p{color:var(--grey);font-size:.98rem}
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:2px solid var(--line);margin-top:56px}
+.gal figure{position:relative;overflow:hidden;background:var(--paper)}
+.gal img{width:100%;height:330px;object-fit:cover;transition:.4s}
+.gal figure:hover img{transform:scale(1.03);filter:grayscale(100%)}
+.gal figcaption{position:absolute;top:14px;left:14px;background:var(--paper);border:2px solid var(--line);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;padding:7px 14px}
+/* CONTACT */
+.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;margin-top:56px}
+.cinfo div{padding:20px 0;border-top:2px solid var(--line)}
+.cinfo b{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--red);margin-bottom:4px}
+.cinfo span{font-size:1.05rem;font-weight:600}
+form{border:2px solid var(--line);padding:38px;background:#fff}
+label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;display:block;margin:18px 0 7px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;padding:13px 14px;border:2px solid var(--line);font-family:'Archivo',sans-serif;font-size:.98rem;background:var(--paper);transition:.2s}
+input:focus,textarea:focus{outline:none;background:#fff;border-color:var(--red)}
+textarea{resize:vertical;min-height:110px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-ok{display:none;text-align:center;padding:46px 20px}
+.form-ok h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.9rem;margin-top:16px}
+.map{margin-top:64px;border:2px solid var(--line)}
+.map iframe{width:100%;height:400px;border:0;display:block;filter:grayscale(100%) contrast(1.1)}
+/* FOOTER */
+footer{padding:40px 0}
+.f-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.f-in p{font-size:.85rem;font-weight:600;color:var(--grey)}
+.f-links{display:flex;gap:10px}
+.f-links button,.f-links a{background:none;border:2px solid var(--line);font-family:'Archivo',sans-serif;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:9px 16px;cursor:pointer;transition:.2s}
+.f-links button:hover,.f-links a:hover{background:var(--ink);color:var(--paper)}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(17,17,17,.7)}
+.modal-box{position:relative;background:var(--paper);border:3px solid var(--line);max-width:700px;width:100%;max-height:82vh;display:flex;flex-direction:column;animation:slam .25s ease}
+@keyframes slam{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:2px solid var(--line)}
+.modal-head h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.5rem}
+.modal-close{background:var(--red);color:#fff;border:none;width:38px;height:38px;cursor:pointer;font-size:1.1rem;font-weight:700}
+.tabs{display:flex;border-bottom:2px solid var(--line);overflow-x:auto}
+.tab{background:none;border:none;border-right:2px solid var(--line);font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;padding:14px 20px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--paper)}
+.modal-body{padding:26px 28px;overflow-y:auto;font-size:.93rem;color:var(--grey)}
+.modal-body h4{color:var(--ink);font-weight:700;text-transform:uppercase;font-size:.95rem;letter-spacing:.06em;margin:18px 0 8px}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{margin-bottom:10px}
+/* COOKIE */
+.cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--ink);color:var(--paper);padding:16px 24px;display:none;align-items:center;gap:20px;flex-wrap:wrap;border-top:3px solid var(--red)}
+.cookiebar.show{display:flex}
+.cookiebar p{font-size:.88rem;flex:1;min-width:220px}
+.cookiebar a{color:#ff8b6a;text-decoration:underline;cursor:pointer}
+.cookiebar .btn{padding:10px 24px;background:var(--red);border-color:var(--red)}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.backlink{position:fixed;left:16px;bottom:16px;z-index:160;background:var(--paper);border:2px solid var(--line);padding:8px 16px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+/* MOBILE */
+@media(max-width:880px){
+  section{padding:64px 0}
+  .menu{position:fixed;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;align-items:stretch;border-bottom:2px solid var(--line);transform:translateY(-140%);transition:transform .35s}
+  .menu.open{transform:none}
+  .menu a{padding:16px 24px;border-top:1px solid #d8d5cd}
+  .menu a.cta{margin:0}
+  .burger{display:flex}
+  .hero{padding-top:110px}
+  .hero-sub{grid-template-columns:1fr;gap:24px}
+  .hero-sub .btns{justify-content:flex-start}
+  .hero-img img{height:260px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat b{font-size:2.6rem}
+  .about-grid,.mv-grid,.c-grid{grid-template-columns:1fr;gap:36px}
+  .gal{grid-template-columns:1fr}
+  .gal img{height:240px}
+  .f-row{grid-template-columns:1fr}
+  form{padding:26px 18px}
+  .map iframe{height:300px}
+  .cookiebar{padding-bottom:60px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">VEKTOR<span>*</span></a>
+    <div class="menu" id="menu">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#misyon">Misyon</a>
+      <a href="#projeler">İşler</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#iletisim" class="cta">Teklif Al</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="rv">Cesur<br><span class="o">Fikirler.</span><br>Net <span class="r">Sonuçlar.</span></h1>
+    <div class="hero-sub">
+      <p class="rv">Vektor, 2004'ten bu yana markaların büyüme yolculuğunda stratejik çözüm ortağı. Lafı dolandırmayız: işimizi yapar, sonucu gösteririz.</p>
+      <div class="btns rv">
+        <a href="#iletisim" class="btn">İletişime Geç</a>
+        <a href="#hakkimizda" class="btn ghost">Kim Bu Vektor?</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img rv"><img src="assets/hero.jpg" alt="Vektor"></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-in">
+    <span>Strateji <i>★</i> Kurumsal Çözümler <i>★</i> Danışmanlık <i>★</i> 500+ Proje <i>★</i> 22 Yıl Deneyim <i>★</i></span>
+    <span>Strateji <i>★</i> Kurumsal Çözümler <i>★</i> Danışmanlık <i>★</i> 500+ Proje <i>★</i> 22 Yıl Deneyim <i>★</i></span>
+  </div>
+</div>
+
+<section style="padding-top:70px">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b data-count="22">0</b><span>Yıl Deneyim</span></div>
+      <div class="stat"><b data-count="500">0</b><span>Biten Proje</span></div>
+      <div class="stat"><b data-count="140">0</b><span>Mutlu Müşteri</span></div>
+      <div class="stat"><b data-count="35">0</b><span>Uzman Ekip</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="hakkimizda">
+  <div class="wrap">
+    <span class="tag rv">Hakkımızda — Biz Kimiz?</span>
+    <div class="about-grid">
+      <div class="rv">
+        <h2 class="big">Lafla değil,<br>işle konuşuruz</h2>
+        <p>2004 yılında üç kişilik bir ekiple yola çıktık. Bugün 35 uzmanla, Türkiye'nin dört bir yanındaki kurumsal müşterilerimize hizmet veriyoruz. Bizi farklı kılan şey basit: söz verdiğimizi, söz verdiğimiz tarihte teslim ederiz.</p>
+        <ul class="list">
+          <li>ISO 9001 sertifikalı süreç yönetimi</li>
+          <li>%100 zamanında teslim garantisi</li>
+          <li>Şeffaf fiyatlandırma, sürpriz yok</li>
+          <li>7/24 destek hattı</li>
+        </ul>
+      </div>
+      <img class="rv" src="assets/team.jpg" alt="Vektor ekibi">
+    </div>
+  </div>
+</section>
+
+<section id="misyon">
+  <div class="wrap">
+    <span class="tag red rv">Değerlerimiz</span>
+    <h2 class="big rv">Misyon & Vizyon</h2>
+    <div class="mv-grid">
+      <div class="mcard rv">
+        <div class="n">01</div>
+        <h3>Misyonumuz</h3>
+        <p>Müşterilerimizin işini büyüten, ölçülebilir ve dürüst çözümler üretmek. Karmaşayı azaltmak, değeri artırmak. Her projede aynı soruyu sormak: "Bu, müşterimize gerçekten ne kazandırıyor?"</p>
+      </div>
+      <div class="mcard rv">
+        <div class="n">02</div>
+        <h3>Vizyonumuz</h3>
+        <p>Sektörümüzde "iyi iş" denince akla gelen ilk isim olmak. Trendleri takip eden değil, standartları belirleyen taraf olmak ve bunu her yıl yeniden kanıtlamak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projeler">
+  <div class="wrap">
+    <span class="tag rv">Portföy</span>
+    <h2 class="big rv">Seçilmiş İşler</h2>
+    <div class="gal">
+      <figure class="rv"><img src="assets/proj1.jpg" alt="Proje"><figcaption>№1 — Merkez Kampüs</figcaption></figure>
+      <figure class="rv"><img src="assets/proj3.jpg" alt="Proje"><figcaption>№2 — Kurumsal Plaza</figcaption></figure>
+      <figure class="rv"><img src="assets/interior.jpg" alt="Proje"><figcaption>№3 — İç Mekân Dönüşümü</figcaption></figure>
+      <figure class="rv"><img src="assets/proj2.jpg" alt="Proje"><figcaption>№4 — Yaşam Alanı</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="wrap">
+    <span class="tag red rv">İletişim</span>
+    <h2 class="big rv">Konuşalım</h2>
+    <div class="c-grid">
+      <div class="cinfo rv">
+        <div><b>Adres</b><span>Kozyatağı Mah. Değirmen Sk. No:18, Kadıköy / İstanbul</span></div>
+        <div><b>Telefon</b><span>+90 (216) 000 00 00</span></div>
+        <div><b>E-posta</b><span>merhaba@vektor.com.tr</span></div>
+        <div><b>Mesai</b><span>Hafta içi 09:00 – 18:00</span></div>
+      </div>
+      <form id="cform" class="rv" novalidate>
+        <div id="fbody">
+          <div class="f-row">
+            <div><label for="ad">Ad Soyad *</label><input id="ad" required></div>
+            <div><label for="tel">Telefon</label><input id="tel" type="tel"></div>
+          </div>
+          <label for="em">E-posta *</label>
+          <input id="em" type="email" required>
+          <label for="msg">Mesajınız *</label>
+          <textarea id="msg" required></textarea>
+          <button type="submit" class="btn" style="width:100%;margin-top:24px">Gönder →</button>
+          <p style="font-size:.76rem;color:var(--grey);margin-top:12px;text-transform:none">* Formu göndererek <a href="#" style="color:var(--red);font-weight:700" onclick="openPolicy(event,1)">KVKK Aydınlatma Metni</a>'ni kabul etmiş olursunuz.</p>
+        </div>
+        <div class="form-ok" id="fok">
+          <svg width="58" height="58" viewBox="0 0 58 58"><rect x="2" y="2" width="54" height="54" fill="none" stroke="#e8380d" stroke-width="3"/><path d="M17 30l8 8 16-18" stroke="#111" stroke-width="4" fill="none"/></svg>
+          <h3>Mesaj Alındı!</h3>
+          <p style="color:var(--grey);margin-top:6px">24 saat içinde dönüş yapıyoruz. Söz.</p>
+        </div>
+      </form>
+    </div>
+    <div class="map rv">
+      <iframe src="https://maps.google.com/maps?q=Kozyata%C4%9F%C4%B1%20Kad%C4%B1k%C3%B6y%20%C4%B0stanbul&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Konum"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-in">
+    <p>© 2026 VEKTOR A.Ş. — Tüm hakları saklıdır.</p>
+    <div class="f-links">
+      <button onclick="openPolicy(event,0)">Politikalarımız</button>
+      <a href="#top">Yukarı ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="policyModal" role="dialog" aria-modal="true">
+  <div class="modal-bg" onclick="closePolicy()"></div>
+  <div class="modal-box">
+    <div class="modal-head"><h3>Politikalarımız</h3><button class="modal-close" onclick="closePolicy()" aria-label="Kapat">✕</button></div>
+    <div class="tabs">
+      <button class="tab on" onclick="showTab(0,this)">Çerez</button>
+      <button class="tab" onclick="showTab(1,this)">KVKK & Gizlilik</button>
+      <button class="tab" onclick="showTab(2,this)">Kullanım Şartları</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabc">
+        <h4>Çerez (Cookie) Politikası</h4>
+        <p>Web sitemizde, size daha iyi bir deneyim sunabilmek amacıyla çerezler kullanılmaktadır. Çerezler, tarayıcınıza kaydedilen küçük metin dosyalarıdır.</p>
+        <h4>Çerez Türleri</h4>
+        <p><strong>Zorunlu:</strong> Sitenin çalışması için gerekli. <strong>Analitik:</strong> Anonim ziyaretçi analizi. <strong>İşlevsel:</strong> Tercihlerinizi hatırlar.</p>
+        <p>Tarayıcı ayarlarından çerezleri dilediğiniz zaman yönetebilirsiniz.</p>
+      </div>
+      <div class="tabc" style="display:none">
+        <h4>KVKK Aydınlatma Metni & Gizlilik</h4>
+        <p>6698 sayılı KVKK kapsamında, veri sorumlusu sıfatıyla Vektor A.Ş. tarafından kişisel verileriniz işlenmektedir.</p>
+        <h4>İşlenen Veriler</h4>
+        <p>Formda paylaştığınız bilgiler yalnızca talebinize dönüş amacıyla kullanılır; üçüncü kişilerle paylaşılmaz.</p>
+        <h4>Haklarınız</h4>
+        <p>KVKK md. 11 uyarınca verilerinize erişme, düzeltme ve silme talep hakkınız vardır: merhaba@vektor.com.tr</p>
+      </div>
+      <div class="tabc" style="display:none">
+        <h4>Kullanım Şartları</h4>
+        <p>Bu siteyi kullanarak şartları kabul etmiş sayılırsınız.</p>
+        <h4>Fikri Mülkiyet</h4>
+        <p>Tüm içerik ve tasarım hakları Vektor A.Ş.'ye aittir; izinsiz kullanılamaz.</p>
+        <h4>Sorumluluk Reddi</h4>
+        <p>Bilgiler genel bilgilendirme amaçlıdır; bildirimsiz değiştirilebilir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cookiebar" id="cookiebar">
+  <p>🍪 Çerez kullanıyoruz. Detaylar: <a onclick="openPolicy(event,0)">Çerez Politikası</a></p>
+  <button class="btn" onclick="acceptCookies()">Tamamdır</button>
+</div>
+
+<a class="backlink" href="index.html">← Stil Galerisi</a>
+
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let c=0;const step=Math.max(1,Math.round(t/60));const iv=setInterval(()=>{c+=step;if(c>=t){c=t;clearInterval(iv);el.innerHTML=t+'<em>+</em>'}else{el.textContent=c}},18)});cio.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.stats').forEach(el=>cio.observe(el));
+document.getElementById('cform').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.querySelector('#ad').value.trim()||!f.querySelector('#em').value.trim()||!f.querySelector('#msg').value.trim()){alert('Lütfen zorunlu alanları doldurun.');return}
+  document.getElementById('fbody').style.display='none';document.getElementById('fok').style.display='block';
+});
+const modal=document.getElementById('policyModal');
+function openPolicy(e,tab){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';showTab(tab||0,document.querySelectorAll('.tab')[tab||0])}
+function closePolicy(){modal.classList.remove('open');document.body.style.overflow=''}
+function showTab(i,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.tabc').forEach((c,x)=>c.style.display=x===i?'block':'none')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePolicy()});
+if(!localStorage.getItem('vektor_cookies')){setTimeout(()=>document.getElementById('cookiebar').classList.add('show'),1200)}
+function acceptCookies(){localStorage.setItem('vektor_cookies','1');document.getElementById('cookiebar').classList.remove('show')}
+</script>
+</body>
+</html>

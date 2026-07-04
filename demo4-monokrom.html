@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERİDYEN — Güvenin Kurumsal Adresi | Monokrom Stil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n900:#0b1f3a; --n800:#132b4d; --n700:#1d3a63; --n500:#3d5a85; --n300:#8aa0c0; --n100:#dde5f0; --n50:#f3f6fa;
+  --orange:#ff6b2c; --orange-d:#e5541a; --white:#ffffff;
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;color:var(--n900);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.18}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.eyebrow::before{content:'';width:26px;height:3px;background:var(--orange);border-radius:2px}
+.lead{color:var(--n500);max-width:620px;margin-top:14px}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--n900);color:#fff}
+.nav-in{max-width:1160px;margin:0 auto;padding:0 24px;height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:1.2rem;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.logo i{width:12px;height:12px;background:var(--orange);border-radius:3px;display:inline-block;transform:rotate(45deg)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{font-size:.92rem;font-weight:500;color:var(--n300);transition:color .2s}
+.menu a:hover{color:#fff}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.92rem;padding:13px 28px;border-radius:8px;border:none;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{background:var(--orange-d);transform:translateY(-1px)}
+.btn-line{background:transparent;border:1.5px solid var(--n300);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:23px;height:2px;background:#fff}
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--n900) 0%,var(--n800) 55%,var(--n700) 100%);color:#fff;padding:170px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-140px;top:-140px;width:520px;height:520px;border-radius:50%;border:80px solid rgba(255,255,255,.04)}
+.hero::after{content:'';position:absolute;right:120px;bottom:-190px;width:380px;height:380px;border-radius:50%;border:60px solid rgba(255,107,44,.08)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.3rem,4.8vw,3.7rem);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--n300);font-size:1.08rem;margin:22px 0 34px;max-width:500px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:14px;height:430px;width:100%;object-fit:cover;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.hero-badge{position:absolute;left:-26px;bottom:30px;background:#fff;color:var(--n900);border-radius:12px;padding:16px 22px;box-shadow:0 20px 50px -15px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center}
+.hero-badge b{font-size:1.5rem;color:var(--orange)}
+.hero-badge span{font-size:.82rem;color:var(--n500);line-height:1.3}
+/* TRUST STRIP */
+.strip{background:var(--n50);border-bottom:1px solid var(--n100);padding:34px 0}
+.strip-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.strip .t{display:flex;gap:12px;align-items:center;font-weight:600;font-size:.95rem;color:var(--n700)}
+.strip .t svg{flex:none}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.imgstack{position:relative;padding-bottom:44px;padding-right:44px}
+.imgstack img:first-child{border-radius:14px;height:400px;width:100%;object-fit:cover}
+.imgstack img:last-child{position:absolute;right:0;bottom:0;width:55%;height:220px;object-fit:cover;border-radius:14px;border:8px solid #fff;box-shadow:0 20px 50px -20px rgba(11,31,58,.35)}
+.feat{display:flex;gap:16px;margin-top:22px}
+.feat .ic{width:46px;height:46px;flex:none;border-radius:10px;background:var(--n50);border:1px solid var(--n100);display:flex;align-items:center;justify-content:center;color:var(--orange);font-weight:700}
+.feat b{display:block;font-size:1rem}
+.feat p{color:var(--n500);font-size:.92rem}
+/* MV */
+.mv{background:var(--n900);color:#fff}
+.mv .lead{color:var(--n300)}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
+.mcard{background:var(--n800);border:1px solid var(--n700);border-radius:14px;padding:40px;position:relative;overflow:hidden}
+.mcard::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--orange)}
+.mcard h3{font-size:1.35rem;font-weight:700;margin:18px 0 12px}
+.mcard p{color:var(--n300);font-size:.97rem}
+.mcard .ic{width:52px;height:52px;border-radius:12px;background:rgba(255,107,44,.15);display:flex;align-items:center;justify-content:center}
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.gal figure{border-radius:14px;overflow:hidden;position:relative;box-shadow:0 14px 40px -18px rgba(11,31,58,.3)}
+.gal img{height:270px;width:100%;object-fit:cover;transition:.5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(11,31,58,.85));color:#fff;font-weight:600;font-size:.95rem}
+/* CONTACT */
+.contact{background:var(--n50)}
+.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;margin-top:52px}
+.cinfo .item{background:#fff;border:1px solid var(--n100);border-radius:12px;padding:20px 22px;margin-bottom:16px;display:flex;gap:16px;align-items:center}
+.cinfo .ic{width:44px;height:44px;flex:none;border-radius:10px;background:var(--n900);color:var(--orange);display:flex;align-items:center;justify-content:center}
+.cinfo b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--n500)}
+.cinfo span{font-weight:600;font-size:.98rem}
+form{background:#fff;border:1px solid var(--n100);border-radius:14px;padding:36px;box-shadow:0 24px 60px -30px rgba(11,31,58,.25)}
+label{font-size:.85rem;font-weight:700;display:block;margin:16px 0 7px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--n100);border-radius:9px;font-family:inherit;font-size:.95rem;background:var(--n50);transition:.2s}
+input:focus,textarea:focus{outline:none;border-color:var(--orange);background:#fff}
+textarea{resize:vertical;min-height:118px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-ok{display:none;text-align:center;padding:44px 20px}
+.form-ok h3{font-weight:700;font-size:1.4rem;margin-top:16px}
+.map{margin-top:60px;border-radius:14px;overflow:hidden;border:1px solid var(--n100);box-shadow:0 20px 50px -25px rgba(11,31,58,.3)}
+.map iframe{width:100%;height:400px;border:0;display:block}
+/* FOOTER */
+footer{background:var(--n900);color:var(--n300);padding:44px 0}
+.f-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.f-in p{font-size:.9rem}
+.f-links{display:flex;gap:24px}
+.f-links button,.f-links a{background:none;border:none;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--n300);cursor:pointer;transition:.2s}
+.f-links button:hover,.f-links a:hover{color:var(--orange)}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(11,31,58,.6);backdrop-filter:blur(4px)}
+.modal-box{position:relative;background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:82vh;display:flex;flex-direction:column;overflow:hidden;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;background:var(--n900);color:#fff}
+.modal-head h3{font-size:1.15rem;font-weight:700}
+.modal-close{background:rgba(255,255,255,.12);color:#fff;border:none;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:1rem}
+.tabs{display:flex;gap:6px;padding:14px 24px 0;border-bottom:1px solid var(--n100);overflow-x:auto}
+.tab{background:none;border:none;font-family:inherit;font-weight:700;font-size:.87rem;color:var(--n500);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--orange);border-color:var(--orange)}
+.modal-body{padding:24px 28px;overflow-y:auto;font-size:.93rem;color:var(--n500)}
+.modal-body h4{color:var(--n900);margin:18px 0 8px;font-size:1rem}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{margin-bottom:10px}
+/* COOKIE */
+.cookiebar{position:fixed;left:20px;bottom:20px;z-index:150;max-width:420px;background:#fff;border:1px solid var(--n100);border-left:5px solid var(--orange);border-radius:12px;padding:20px;display:none;gap:14px;flex-direction:column;box-shadow:0 24px 60px -20px rgba(11,31,58,.4)}
+.cookiebar.show{display:flex}
+.cookiebar p{font-size:.88rem;color:var(--n500)}
+.cookiebar a{color:var(--orange);text-decoration:underline;cursor:pointer}
+.cookiebar .btn{align-self:flex-start;padding:10px 22px;font-size:.85rem}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.backlink{position:fixed;right:18px;bottom:18px;z-index:160;background:#fff;border:1px solid var(--n100);border-radius:999px;padding:9px 18px;font-size:.8rem;font-weight:700;box-shadow:0 8px 24px rgba(11,31,58,.18)}
+/* MOBILE */
+@media(max-width:880px){
+  section{padding:64px 0}
+  .menu{position:fixed;top:70px;left:0;right:0;background:var(--n900);flex-direction:column;align-items:flex-start;padding:26px;gap:22px;transform:translateY(-140%);transition:transform .35s ease}
+  .menu.open{transform:none}
+  .burger{display:flex}
+  .hero{padding:120px 0 70px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual img{height:300px}
+  .hero-badge{left:12px;bottom:-20px}
+  .strip-in{justify-content:flex-start}
+  .about-grid,.mv-grid,.c-grid{grid-template-columns:1fr;gap:38px}
+  .imgstack{padding:0}
+  .imgstack img:first-child{height:280px}
+  .imgstack img:last-child{display:none}
+  .gal{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  form{padding:26px 20px}
+  .map iframe{height:300px}
+  .cookiebar{left:14px;right:14px;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top"><i></i>MERİDYEN</a>
+    <div class="menu" id="menu">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#misyon">Misyon & Vizyon</a>
+      <a href="#projeler">Projelerimiz</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#iletisim" class="btn">Ücretsiz Teklif</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="rv">Güvenin kurumsal adresi: <span>30 yıldır</span> yanınızdayız</h1>
+      <p class="rv">Meridyen, kurulduğu günden bu yana binlerce kurumsal müşterisine kalite, şeffaflık ve süreklilik ilkeleriyle hizmet veriyor.</p>
+      <div class="hero-cta rv">
+        <a href="#iletisim" class="btn">Hemen Teklif Alın</a>
+        <a href="#hakkimizda" class="btn btn-line">Bizi Tanıyın</a>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <img src="assets/proj3.jpg" alt="Meridyen">
+      <div class="hero-badge"><b>30+</b><span>yıllık sektör<br>deneyimi</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <div class="t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>ISO 9001 Sertifikalı</div>
+    <div class="t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Zamanında Teslim</div>
+    <div class="t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>650+ Kurumsal Müşteri</div>
+    <div class="t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>%98 Memnuniyet</div>
+  </div>
+</div>
+
+<section id="hakkimizda">
+  <div class="wrap about-grid">
+    <div class="imgstack rv">
+      <img src="assets/about.jpg" alt="Meridyen bina">
+      <img src="assets/team.jpg" alt="Meridyen ekip">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Hakkımızda — Biz Kimiz?</span>
+      <h2>Üç kuşaktır aynı ilke: önce güven</h2>
+      <p class="lead">1996 yılında kurulan Meridyen, bugün 80 kişilik uzman kadrosu ve modern altyapısıyla Türkiye'nin önde gelen kurumsal hizmet sağlayıcılarından biridir. Başarımızın sırrı; müşterilerimizle kurduğumuz uzun soluklu güven ilişkisidir.</p>
+      <div class="feat"><div class="ic">01</div><div><b>Uzman Kadro</b><p>Alanında ortalama 12 yıl deneyimli 80 kişilik profesyonel ekip.</p></div></div>
+      <div class="feat"><div class="ic">02</div><div><b>Uçtan Uca Hizmet</b><p>Keşiften teslimata, tüm süreci tek elden ve şeffaf biçimde yönetiriz.</p></div></div>
+      <div class="feat"><div class="ic">03</div><div><b>Sürekli Destek</b><p>Teslim sonrası 7/24 destek hattımızla her zaman yanınızdayız.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="mv" id="misyon">
+  <div class="wrap">
+    <span class="eyebrow rv">Değerlerimiz</span>
+    <h2 class="rv">Misyonumuz & Vizyonumuz</h2>
+    <p class="lead rv">Bizi biz yapan ilkeler, kurulduğumuz günden beri değişmedi.</p>
+    <div class="mv-grid">
+      <div class="mcard rv">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#ff6b2c"/></svg></div>
+        <h3>Misyonumuz</h3>
+        <p>Müşterilerimizin ihtiyaçlarını en doğru şekilde analiz ederek; kaliteli, ekonomik ve sürdürülebilir çözümleri zamanında sunmak. Çalışanlarımıza değer veren, topluma ve çevreye duyarlı bir kurum olarak sektörümüze öncülük etmek.</p>
+      </div>
+      <div class="mcard rv">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Vizyonumuz</h3>
+        <p>Ulusal pazardaki liderliğimizi uluslararası arenaya taşımak; teknolojiye ve insana yaptığımız yatırımlarla, sektörümüzde kalite standartlarını belirleyen referans kurum olmak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projeler">
+  <div class="wrap">
+    <span class="eyebrow rv">Projelerimiz</span>
+    <h2 class="rv">Gurur duyduğumuz işler</h2>
+    <p class="lead rv">Her biri ayrı bir hikâye; hepsinde aynı kalite imzası.</p>
+    <div class="gal">
+      <figure class="rv"><img src="assets/hero.jpg" alt="Proje"><figcaption>Meridyen Kule — İstanbul</figcaption></figure>
+      <figure class="rv"><img src="assets/proj1.jpg" alt="Proje"><figcaption>Park Rezidans — Ankara</figcaption></figure>
+      <figure class="rv"><img src="assets/proj2.jpg" alt="Proje"><figcaption>Loft Ofisleri — İzmir</figcaption></figure>
+      <figure class="rv"><img src="assets/interior.jpg" alt="Proje"><figcaption>Galeri İç Mekân — Bursa</figcaption></figure>
+      <figure class="rv"><img src="assets/proj4.jpg" alt="Proje"><figcaption>Meridyen Plaza — İstanbul</figcaption></figure>
+      <figure class="rv"><img src="assets/about.jpg" alt="Proje"><figcaption>Şehir Meydanı — Antalya</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="wrap">
+    <span class="eyebrow rv">İletişim</span>
+    <h2 class="rv">Projenizi birlikte planlayalım</h2>
+    <div class="c-grid">
+      <div class="cinfo rv">
+        <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Adres</b><span>Mustafa Kemal Mah. Dumlupınar Blv. No:266, Çankaya / Ankara</span></div></div>
+        <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></div><div><b>Telefon</b><span>+90 (312) 000 00 00</span></div></div>
+        <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div><div><b>E-posta</b><span>info@meridyen.com.tr</span></div></div>
+        <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><b>Çalışma Saatleri</b><span>Hafta içi 08:30 – 18:00</span></div></div>
+      </div>
+      <form id="cform" class="rv" novalidate>
+        <div id="fbody">
+          <div class="f-row">
+            <div><label for="ad">Adınız Soyadınız *</label><input id="ad" required placeholder="Adınız Soyadınız"></div>
+            <div><label for="tel">Telefon</label><input id="tel" type="tel" placeholder="05__ ___ __ __"></div>
+          </div>
+          <label for="em">E-posta Adresiniz *</label>
+          <input id="em" type="email" required placeholder="ornek@mail.com">
+          <label for="msg">Mesajınız *</label>
+          <textarea id="msg" required placeholder="Size nasıl yardımcı olabiliriz?"></textarea>
+          <button type="submit" class="btn" style="width:100%;margin-top:22px">Mesajı Gönder</button>
+          <p style="font-size:.78rem;color:var(--n500);margin-top:12px">* Formu göndererek <a href="#" style="color:var(--orange)" onclick="openPolicy(event,1)">KVKK Aydınlatma Metni</a>'ni kabul etmiş olursunuz.</p>
+        </div>
+        <div class="form-ok" id="fok">
+          <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#fff0e8"/><path d="M18 29l7 7 13-14" stroke="#ff6b2c" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+          <h3>Mesajınız bize ulaştı!</h3>
+          <p style="color:var(--n500);font-size:.93rem;margin-top:6px">Uzman ekibimiz en geç 24 saat içinde size dönüş yapacak.</p>
+        </div>
+      </form>
+    </div>
+    <div class="map rv">
+      <iframe src="https://maps.google.com/maps?q=%C3%87ankaya%20Ankara&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Konum"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-in">
+    <p>© 2026 Meridyen Kurumsal Hizmetler A.Ş. — Tüm hakları saklıdır.</p>
+    <div class="f-links">
+      <button onclick="openPolicy(event,0)">Politikalarımız</button>
+      <a href="#top">Yukarı Çık ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="policyModal" role="dialog" aria-modal="true">
+  <div class="modal-bg" onclick="closePolicy()"></div>
+  <div class="modal-box">
+    <div class="modal-head"><h3>Politikalarımız</h3><button class="modal-close" onclick="closePolicy()" aria-label="Kapat">✕</button></div>
+    <div class="tabs">
+      <button class="tab on" onclick="showTab(0,this)">Çerez Politikası</button>
+      <button class="tab" onclick="showTab(1,this)">KVKK & Gizlilik</button>
+      <button class="tab" onclick="showTab(2,this)">Kullanım Şartları</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabc">
+        <h4>Çerez (Cookie) Politikası</h4>
+        <p>Web sitemizde, size daha iyi bir deneyim sunabilmek amacıyla çerezler kullanılmaktadır. Çerezler, tarayıcınıza kaydedilen küçük metin dosyalarıdır.</p>
+        <h4>Kullandığımız Çerez Türleri</h4>
+        <p><strong>Zorunlu çerezler:</strong> Sitenin düzgün çalışması için gereklidir.</p>
+        <p><strong>Analitik çerezler:</strong> Ziyaretçi davranışlarını anonim olarak analiz eder.</p>
+        <p><strong>İşlevsel çerezler:</strong> Tercihlerinizi hatırlar.</p>
+        <p>Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman yönetebilirsiniz.</p>
+      </div>
+      <div class="tabc" style="display:none">
+        <h4>KVKK Aydınlatma Metni & Gizlilik Politikası</h4>
+        <p>6698 sayılı KVKK kapsamında, veri sorumlusu sıfatıyla Meridyen A.Ş. tarafından kişisel verileriniz aşağıdaki kapsamda işlenmektedir.</p>
+        <h4>İşlenen Veriler</h4>
+        <p>İletişim formuyla paylaştığınız ad-soyad, e-posta ve telefon bilgileri yalnızca talebinize dönüş amacıyla işlenir; üçüncü kişilerle paylaşılmaz.</p>
+        <h4>Haklarınız</h4>
+        <p>KVKK md. 11 uyarınca verilerinize erişme, düzeltme ve silme talep etme hakkınız vardır: info@meridyen.com.tr</p>
+      </div>
+      <div class="tabc" style="display:none">
+        <h4>Kullanım Şartları</h4>
+        <p>Bu web sitesini kullanarak aşağıdaki şartları kabul etmiş sayılırsınız.</p>
+        <h4>Fikri Mülkiyet</h4>
+        <p>Sitedeki tüm içerik ve tasarımların hakları Meridyen A.Ş.'ye aittir; izinsiz kullanılamaz.</p>
+        <h4>Sorumluluk Reddi</h4>
+        <p>Sitedeki bilgiler genel bilgilendirme amaçlıdır; önceden bildirimsiz değiştirilebilir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cookiebar" id="cookiebar">
+  <p>🍪 Size daha iyi hizmet verebilmek için çerezler kullanıyoruz. Detaylı bilgi için <a onclick="openPolicy(event,0)">Çerez Politikamızı</a> inceleyin.</p>
+  <button class="btn" onclick="acceptCookies()">Kabul Ediyorum</button>
+</div>
+
+<a class="backlink" href="index.html">← Stil Galerisi</a>
+
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.getElementById('cform').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.querySelector('#ad').value.trim()||!f.querySelector('#em').value.trim()||!f.querySelector('#msg').value.trim()){alert('Lütfen zorunlu alanları doldurun.');return}
+  document.getElementById('fbody').style.display='none';document.getElementById('fok').style.display='block';
+});
+const modal=document.getElementById('policyModal');
+function openPolicy(e,tab){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';showTab(tab||0,document.querySelectorAll('.tab')[tab||0])}
+function closePolicy(){modal.classList.remove('open');document.body.style.overflow=''}
+function showTab(i,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.tabc').forEach((c,x)=>c.style.display=x===i?'block':'none')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePolicy()});
+if(!localStorage.getItem('meridyen_cookies')){setTimeout(()=>document.getElementById('cookiebar').classList.add('show'),1200)}
+function acceptCookies(){localStorage.setItem('meridyen_cookies','1');document.getElementById('cookiebar').classList.remove('show')}
+</script>
+</body>
+</html>
